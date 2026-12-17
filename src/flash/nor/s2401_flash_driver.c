@@ -1344,11 +1344,11 @@ int s2401_handle_flash_erase(struct command_invocation *cmd)
     s2401_handle_change_pc(cmd);
     uint8_t qspi_number;
 // uint8_t sr;
-    if (qspi_number > 2) {
-        command_print(CMD, "Error: Invalid instance");
+    COMMAND_PARSE_NUMBER(u8, CMD_ARGV[0], qspi_number);
+    if (qspi_number > 1) {
+        command_print(CMD, "Error: Invalid instance = %x",qspi_number);
         return ERROR_OK;
     }
-    COMMAND_PARSE_NUMBER(u8, CMD_ARGV[0], qspi_number);
     struct target *target = get_current_target(CMD_CTX);
     command_print(CMD, "Flash erase is invoked with qspi %x",qspi_number);
     command_print(CMD, "Wait Chip Erase in Progress!!");
@@ -1386,7 +1386,7 @@ int s2401_handle_flash_single_xip(struct command_invocation *cmd) {
     s2401_handle_change_pc(cmd);
     uint8_t qspi_number;
     COMMAND_PARSE_NUMBER(u8, CMD_ARGV[0], qspi_number);
-    if (qspi_number > 2) {
+    if (qspi_number > 1) {
         command_print(CMD, "Error: Invalid instance");
         return ERROR_OK;
     }
@@ -1421,7 +1421,7 @@ int s2401_handle_flash_quad_xip(struct command_invocation *cmd) {
     s2401_handle_change_pc(cmd);
     uint8_t qspi_number;
     COMMAND_PARSE_NUMBER(u8, CMD_ARGV[0], qspi_number);
-    if (qspi_number > 2) {
+    if (qspi_number > 1) {
         command_print(CMD, "Error: Invalid instance");
         return ERROR_OK;
     }
@@ -1584,7 +1584,7 @@ int s2401_handle_flash_read_status_register(struct command_invocation *cmd) {
     uint8_t register_no;
 
     COMMAND_PARSE_NUMBER(u8, CMD_ARGV[0], qspi_number);
-    if (qspi_number > 2) {
+    if (qspi_number > 1) {
         command_print(CMD, "Error: Invalid instance");
         return ERROR_OK;
     }
@@ -1656,7 +1656,7 @@ int s2401_handle_flash_write_status_register(struct command_invocation *cmd) {
     uint8_t register_no;
 
     COMMAND_PARSE_NUMBER(u8, CMD_ARGV[0], qspi_number);
-    if (qspi_number > 2) {
+    if (qspi_number > 1) {
         command_print(CMD, "Error: Invalid instance");
         return ERROR_OK;
     }

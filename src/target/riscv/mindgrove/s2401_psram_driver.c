@@ -96,7 +96,7 @@ uint16_t PSRAM_Single_Init(struct target *target,uint8_t qspinum) {
 
 int s2401_handle_psram_quad_init(struct command_invocation *cmd)
 {
-    if (CMD_ARGC != 1) { // Instance is required
+    if (CMD_ARGC < 1) {
         command_print(CMD, "Error: instance missing");
         command_print(CMD, "Usage: psram_quad_init <instance> [prescaler]");
         return ERROR_COMMAND_SYNTAX_ERROR;
@@ -104,7 +104,7 @@ int s2401_handle_psram_quad_init(struct command_invocation *cmd)
 
     uint32_t prescaler = DEFAULT_FLASH_PRESCALER;
     if (CMD_ARGC == 2) {
-        COMMAND_PARSE_NUMBER(u32, CMD_ARGV[3], prescaler);
+        COMMAND_PARSE_NUMBER(u32, CMD_ARGV[1], prescaler);
         if (prescaler < FLASH_PRESCALER_MIN || prescaler > FLASH_PRESCALER_MAX) {
             command_print(CMD, "Error: invalid prescaler 0x%" PRIx32
                           " (valid: 0x%x - 0x%x)",
@@ -135,16 +135,19 @@ int s2401_handle_psram_quad_init(struct command_invocation *cmd)
 }
 
 int s2401_handle_psram_single_init(struct command_invocation *cmd)
-{
-    if (CMD_ARGC != 1) { // Instance is required
+{   
+    if (CMD_ARGC < 1) {
         command_print(CMD, "Error: instance missing");
         command_print(CMD, "Usage: psram_quad_init <instance> [prescaler]");
         return ERROR_COMMAND_SYNTAX_ERROR;
     }
+    uint8_t qspi_number;
+    COMMAND_PARSE_NUMBER(u8, CMD_ARGV[0], qspi_number);
 
     uint32_t prescaler = DEFAULT_FLASH_PRESCALER;
+
     if (CMD_ARGC == 2) {
-        COMMAND_PARSE_NUMBER(u32, CMD_ARGV[3], prescaler);
+        COMMAND_PARSE_NUMBER(u32, CMD_ARGV[1], prescaler);
         if (prescaler < FLASH_PRESCALER_MIN || prescaler > FLASH_PRESCALER_MAX) {
             command_print(CMD, "Error: invalid prescaler 0x%" PRIx32
                           " (valid: 0x%x - 0x%x)",
@@ -162,8 +165,7 @@ int s2401_handle_psram_single_init(struct command_invocation *cmd)
         return ERROR_FAIL;
     }
 
-    uint8_t qspi_number;
-    COMMAND_PARSE_NUMBER(u8, CMD_ARGV[0], qspi_number);
+
 
     if (qspi_number != 0 && qspi_number != 1) {
         command_print(CMD, "Error: Invalid instance '%d'. Only 0 or 1  are allowed.", qspi_number);
